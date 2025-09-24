@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Меню</title>
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Arabic:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Заголовок всегда по центру -->
+    <h1 class="title-centered" id="title">Загрузка...</h1>
+
+    <!-- Пиво -->
+    <h2 class="section-title" id="beer-section">Пиво</h2>
+    <div class="content" id="beer-content"></div>
+
+    <!-- Закуски -->
+    <h2 class="section-title" id="snack-section">Закуски</h2>
+    <div class="content" id="snack-content"></div>
+
+    <!-- Corona -->
+    <h2 class="section-title" id="corona-section">Corona Extra</h2>
+    <p class="content" id="corona-single">Corona Extra — 450₽</p>
+    <h3 class="deal-label" id="deals-label">Выгодно:</h3>
+    <div class="content" id="corona-deals"></div>
+  </div>
+
+  <script src="translations.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const lang = urlParams.get('lang') || 'ru';
+    const supportedLangs = ['ru', 'en', 'zh', 'ar'];
+
+    if (!supportedLangs.includes(lang)) {
+      window.location.href = 'menu.html?lang=ru';
+    }
+
+    // Устанавливаем язык и направление
+    document.documentElement.setAttribute('lang', lang);
+    const body = document.body;
+
+    if (lang === 'ar') {
+      body.classList.add('rtl');
+      body.style.fontFamily = "'Noto Sans Arabic', 'Roboto', sans-serif";
+    } else if (lang === 'zh') {
+      body.style.fontFamily = "'Noto Sans SC', 'Roboto', sans-serif";
+    } else {
+      body.style.fontFamily = "'Roboto', Arial, sans-serif";
+    }
+
+    // Рендер
+    function renderMenu() {
+      const t = translations[lang];
+
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('beer-section').textContent = t.beerSection;
+      document.getElementById('snack-section').textContent = t.snackSection;
+      document.getElementById('corona-section').textContent = t.coronaSection;
+      document.getElementById('corona-single').textContent = t.coronaSingle;
+      document.getElementById('deals-label').textContent = t.dealsLabel;
+
+      // Пиво
+      const beerContent = document.getElementById('beer-content');
+      beerContent.innerHTML = t.beer.map((name, i) => 
+        `<div class="menu-item">
+          <span class="beer-name">${name}</span>
+          <span class="price">${t.prices[i]}</span>
+        </div>`
+      ).join('');
+
+      // Закуски
+      const snackContent = document.getElementById('snack-content');
+      snackContent.innerHTML = t.snacks.map(item => 
+        `<div class="menu-item"><span class="snack-name">${item}</span></div>`
+      ).join('');
+
+      // Corona сеты
+      const dealsContainer = document.getElementById('corona-deals');
+      dealsContainer.innerHTML = t.coronaDeals.map(deal => 
+        `<div class="deal-item">
+          <span>${deal.qty}</span>
+          <span class="old-price">${deal.old}</span>
+          <span class="new-price">${deal.new}</span>
+        </div>`
+      ).join('');
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>

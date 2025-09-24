@@ -1,0 +1,143 @@
+/* Подключение шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+Arabic:wght@400;500&family=Roboto:wght@400;500;700&display=swap');
+
+/* Общие стили */
+body {
+  margin: 0;
+  padding: 0;
+  background: #D60000; /* Красный фон */
+  color: white;
+  line-height: 1.5;
+}
+
+/* Контейнер */
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 30px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* ЗАГОЛОВКИ — ВСЕГДА ПО ЦЕНТРУ */
+.title-centered,
+.section-title,
+.deal-label {
+  font-family: 'Bebas Neue', sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.title-centered {
+  font-size: 48px;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.section-title {
+  font-size: 36px;
+  color: #FFD700; /* Жёлтый */
+  margin-top: 35px;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #FFD700;
+}
+
+.deal-label {
+  font-size: 28px;
+  color: #FFD700;
+  margin: 25px 0 15px;
+}
+
+/* КОНТЕНТ — зависит от языка */
+.content {
+  /* По умолчанию — слева */
+  text-align: left;
+}
+
+/* Для арабского — справа */
+body.rtl .content {
+  text-align: right;
+  direction: rtl;
+}
+
+/* Элементы меню */
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  font-size: 18px;
+}
+
+body.rtl .menu-item {
+  flex-direction: row-reverse; /* Меняем порядок: цена — слева, название — справа */
+  text-align: right;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.beer-name,
+.snack-name {
+  font-weight: bold;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.price {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Сеты Corona */
+.deal-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  text-transform: uppercase;
+  margin: 8px 0;
+}
+
+body.rtl .deal-item {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #ccc;
+  margin: 0 5px;
+  font-size: 18px;
+  font-family: 'Roboto', sans-serif;
+  text-transform: none;
+}
+
+.new-price {
+  color: white;
+  font-weight: bold;
+  font-family: 'Roboto', sans-serif;
+  text-transform: none;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .container {
+    padding: 15px;
+    margin: 10px;
+  }
+  .title-centered { font-size: 36px; }
+  .section-title { font-size: 28px; }
+  .deal-label { font-size: 24px; }
+  .menu-item, .deal-item { font-size: 16px; }
+  .price, .old-price, .new-price { font-size: 16px; }
+}
