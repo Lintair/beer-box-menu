@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Выберите язык / Choose Language</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f9f9f9;
+    }
+    .lang-btn {
+      padding: 16px 32px;
+      margin: 12px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #2c3e50;
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      width: 240px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .lang-btn:hover {
+      background: #1a252f;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center; margin-bottom: 30px;">Выберите язык / 选择语言 / اختر اللغة</h2>
+  <a href="menu.html?lang=ru" class="lang-btn">Русский</a>
+  <a href="menu.html?lang=en" class="lang-btn">English</a>
+  <a href="menu.html?lang=zh" class="lang-btn">中文</a>
+  <a href="menu.html?lang=ar" class="lang-btn">العربية</a>
+</body>
+</html>
